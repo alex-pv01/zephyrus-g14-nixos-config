@@ -1,19 +1,19 @@
-{ config, pkgs, ... }:
+{ config, pkgs, pkgs-unstable, ... }:
 
 {
-  # Hyprland comes from nixpkgs (0.55.4), NOT the hyprwm flake input.
-  # Two upstream problems forced this:
-  #   - v0.57.0 removed hyprlang config support; it reads only hyprland.lua, so it
-  #     ignores this host's hyprland.conf and comes up with no keybinds and no shell.
-  #   - v0.56.2, the last hyprlang-capable release, cannot be built: its CMake wants
-  #     `glaze 7...<8` but the nixpkgs it pins carries glaze 8.0.0, so the configure
-  #     step falls back to FetchContent and dies in the sandbox with no network.
-  # nixpkgs 0.55.4 still reads hyprland.conf and is cached, so no local compile.
-  # Revisit only together with a configType = "lua" migration of home/hyprland.
+  # Hyprland comes from nixpkgs-unstable, NOT the stable channel and NOT the
+  # hyprwm flake:
+  #   - stable 26.05 is frozen on 0.55.x, the last line that reads hyprland.conf;
+  #   - 0.57 dropped hyprlang entirely and reads only hyprland.lua, which is what
+  #     home/hyprland now provides;
+  #   - unstable's build is on cache.nixos.org, so there is no local C++ compile
+  #     (the hyprwm flake has no binary cache configured here: ~50 derivations).
+  # Once the stable channel carries >= 0.57 (NixOS 26.11), switch this and
+  # home/hyprland/default.nix back to plain `pkgs` — the two must always match.
   programs.hyprland = {
     enable = true;
-    package = pkgs.hyprland;
-    portalPackage = pkgs.xdg-desktop-portal-hyprland;
+    package = pkgs-unstable.hyprland;
+    portalPackage = pkgs-unstable.xdg-desktop-portal-hyprland;
   };
 
   # GTK portal for libadwaita settings (dark/light mode in Nautilus, etc.)
