@@ -8,6 +8,10 @@
       variant = "mocha";
     })
 
+    # The theme toggle-mode (home/hyprland/caelestia.nix) actually selects:
+    # adw-gtk3 / adw-gtk3-dark. Without it GTK3 apps fall back to plain Adwaita.
+    adw-gtk3
+
     # Catppuccin cursors
     catppuccin-cursors.mochaPink
 
