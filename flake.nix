@@ -29,12 +29,22 @@
   };
 
   outputs =
-    inputs@{ nixpkgs, home-manager, ... }:
+    inputs@{ nixpkgs, nixpkgs-unstable, home-manager, ... }:
+    let
+      system = "x86_64-linux";
+
+      # Imported once and handed to every module as `pkgs-unstable`, so modules
+      # don't each evaluate their own copy of nixpkgs.
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+    in
     {
       nixosConfigurations = {
         zephyrus-g14 = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs; };
+          inherit system;
+          specialArgs = { inherit inputs pkgs-unstable; };
           modules = [
             ./hosts/zephyrus-g14
             home-manager.nixosModules.home-manager
@@ -42,7 +52,7 @@
               home-manager.backupFileExtension = "bak";
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.extraSpecialArgs = { inherit inputs pkgs-unstable; };
               home-manager.sharedModules = [
                 inputs.caelestia-shell.homeManagerModules.default
               ];
