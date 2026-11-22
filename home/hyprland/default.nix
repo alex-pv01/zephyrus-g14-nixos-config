@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, ... }:
 
 {
   imports = [
@@ -6,7 +6,14 @@
   ];
   wayland.windowManager.hyprland = {
     enable = true;
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+    # Must stay the same package as programs.hyprland in modules/hyprland.nix —
+    # see that file for why this is nixpkgs rather than the hyprwm flake input.
+    package = pkgs.hyprland;
+
+    # Explicit, not inherited from home.stateVersion: the settings below are
+    # hyprlang, and nixpkgs' 0.55.4 still reads hyprland.conf. If Hyprland is ever
+    # moved to >= 0.57, this and all the settings below must migrate to lua.
+    configType = "hyprlang";
 
     extraConfig = ''
       source = ~/.config/hypr/monitors.conf

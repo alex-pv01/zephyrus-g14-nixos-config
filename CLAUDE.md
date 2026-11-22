@@ -17,7 +17,7 @@ This repository manages a single NixOS host (ASUS Zephyrus G14) with Home Manage
 │       └── hardware-configuration.nix # Auto-generated hardware config — do not edit manually
 ├── modules/               # NixOS system modules (services, hardware, system-level config)
 │   ├── zephyrus-g14.nix   # GPU/ASUS hardware
-│   ├── hyprland.nix       # Hyprland compositor (dev flake)
+│   ├── hyprland.nix       # Hyprland compositor (from nixpkgs)
 │   ├── theme.nix          # GTK/Qt theming
 │   ├── fonts.nix          # System fonts
 │   ├── music.nix          # Audio/JACK/PAM config
@@ -56,7 +56,7 @@ This repository manages a single NixOS host (ASUS Zephyrus G14) with Home Manage
 
 - **Packages go in Home Manager** (`home/programs/`) unless they require system-level config (services, PAM, hardware).
 - **System modules** (`modules/`) are for config that requires root or NixOS module options (`services.*`, `programs.*` that need system integration, `hardware.*`, `security.*`).
-- **Hyprland** uses the development version via flake input, not nixpkgs.
+- **Hyprland** comes from **nixpkgs**, not the hyprwm flake input (reversed 2026-11-22; see `modules/hyprland.nix` and README for why). The flake input still exists but is unused. The system and Home Manager `package` must always match.
 - **`inputs`** is passed to both NixOS modules (via `specialArgs`) and Home Manager (via `extraSpecialArgs`).
 
 ## Validation

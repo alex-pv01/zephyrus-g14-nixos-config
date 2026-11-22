@@ -8,10 +8,16 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Used only for packages broken on the stable channel (currently vscode:
-    # 26.05's builder hardcodes a ripgrep path that moved in VS Code 1.122.0).
+    # Used for packages broken on, or lagging badly behind, the stable channel
+    # (vscode: 26.05's builder hardcodes a ripgrep path that moved in VS Code
+    # 1.122.0; claude-code: stable is many releases behind).
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    hyprland.url = "github:hyprwm/Hyprland";
+
+    # CURRENTLY UNUSED — the compositor comes from nixpkgs; see modules/hyprland.nix
+    # for why. Kept only as a starting point for a future return to the dev flake,
+    # which needs a configType = "lua" migration first. Safe to delete outright
+    # (it costs an input fetch on every eval); nothing references it.
+    hyprland.url = "github:hyprwm/Hyprland?ref=v0.56.2";
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
