@@ -43,8 +43,10 @@ end)
 
 hl.config({
     general = {
-        gaps_in     = 5,
-        gaps_out    = 10,
+        -- Kept tight: wider gaps mostly show wallpaper. gaps_out sits inside
+        -- caelestia's own screen frame, so it can be small.
+        gaps_in     = 2,
+        gaps_out    = 4,
         border_size = 2,
 
         col = {
@@ -165,14 +167,19 @@ hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Volume and brightness (work on the lock screen, repeat while held)
-local held = { locked = true, repeating = true }
+local held   = { locked = true, repeating = true }
+local locked = { locked = true }
 hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), held)
 hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), held)
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl s 5%+"),                       held)
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 5%-"),                       held)
 
+-- Keyboard backlight (Fn+F2 / Fn+F3), 4 levels: off, 1, 2, 3. The keys only emit
+-- events; outside GNOME nothing acts on them unless bound here.
+hl.bind("XF86KbdBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -d asus::kbd_backlight s 1+"), locked)
+hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("brightnessctl -d asus::kbd_backlight s 1-"), locked)
+
 -- Media keys (work on the lock screen)
-local locked = { locked = true }
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), locked)
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"),                       locked)
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"),                             locked)
