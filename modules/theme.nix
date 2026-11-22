@@ -16,7 +16,7 @@
     # Catppuccin cursors
     catppuccin-cursors.mochaPink
 
-    # Papirus icons with Rose Pine-matching folders (both dark/light)
+    # Papirus icons with Catppuccin folders (both dark/light)
     (catppuccin-papirus-folders.override {
       flavor = "mocha";
       accent = "mauve";

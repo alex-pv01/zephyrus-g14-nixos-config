@@ -17,19 +17,19 @@ let
     fi
 
     if [ "$mode" = "dark" ]; then
-      flavour=moon
+      flavour=mocha
       gtk_theme=catppuccin-mocha-pink-standard
       icon_theme=Papirus-Dark
       wallpaper=${wallpapers.catppuccin-mocha.gnomeFilePath}
     else
       mode=light
-      flavour=dawn
+      flavour=latte
       gtk_theme=catppuccin-latte-pink-standard
       icon_theme=Papirus-Light
       wallpaper=${wallpapers.catppuccin-latte.gnomeFilePath}
     fi
 
-    caelestia scheme set -n rosepine -f "$flavour" -m "$mode"
+    caelestia scheme set -n catppuccin -f "$flavour" -m "$mode"
     caelestia wallpaper -N -f "$wallpaper"
     ${dconf} write /org/gnome/desktop/interface/color-scheme "'prefer-$mode'"
     ${dconf} write /org/gnome/desktop/interface/gtk-theme "'$gtk_theme'"
