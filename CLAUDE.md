@@ -21,7 +21,7 @@ This repository manages a single NixOS host (ASUS Zephyrus G14) with Home Manage
 │   ├── theme.nix          # GTK/Qt theming
 │   ├── fonts.nix          # System fonts
 │   ├── music.nix          # Audio/JACK/PAM config
-│   ├── gaming.nix         # Steam, 32-bit graphics
+│   ├── gaming.nix         # Steam, 32-bit graphics (not imported)
 │   ├── proton.nix         # ProtonVPN firewall
 │   ├── docker.nix         # Docker daemon
 │   ├── nix-gc.nix         # Store GC/optimise timers, boot entry limit

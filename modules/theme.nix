@@ -2,15 +2,16 @@
 
 {
   environment.systemPackages = with pkgs; [
-    # Catppuccin GTK theme
+    # Catppuccin GTK themes, selected by toggle-mode (home/hyprland/caelestia.nix):
+    # catppuccin-mocha-pink-standard (dark) / catppuccin-latte-pink-standard (light)
     (catppuccin-gtk.override {
       accents = [ "pink" ];
       variant = "mocha";
     })
-
-    # The theme toggle-mode (home/hyprland/caelestia.nix) actually selects:
-    # adw-gtk3 / adw-gtk3-dark. Without it GTK3 apps fall back to plain Adwaita.
-    adw-gtk3
+    (catppuccin-gtk.override {
+      accents = [ "pink" ];
+      variant = "latte";
+    })
 
     # Catppuccin cursors
     catppuccin-cursors.mochaPink
@@ -24,9 +25,6 @@
       flavor = "latte";
       accent = "rosewater";
     })
-
-    # Catppuccin wallpaper
-    nixos-artwork.wallpapers.catppuccin-mocha
 
     # Bibata cursor (alternative)
     bibata-cursors

@@ -24,7 +24,7 @@ NixOS flake configuration for the ASUS Zephyrus G14 with Home Manager, Hyprland,
 | **Launcher** | Fuzzel |
 | **Display Manager** | SDDM (Astronaut theme, pixel_sakura) |
 | **Color Scheme** | [Rose Pine](https://rosepinetheme.com/) (dark: Moon, light: Dawn) via Caelestia |
-| **GTK/Qt Theme** | Catppuccin Mocha Pink |
+| **GTK/Qt Theme** | Catppuccin Pink (dark: Mocha, light: Latte) |
 | **Icons** | Papirus (Catppuccin folders) |
 | **Cursors** | Catppuccin Mocha Pink / Bibata |
 | **Fonts** | JetBrains Mono (Nerd Font), Noto Sans/Serif, Noto Color Emoji |
@@ -46,7 +46,7 @@ NixOS flake configuration for the ASUS Zephyrus G14 with Home Manager, Hyprland,
 │   ├── theme.nix                      # GTK/Qt/cursor theming
 │   ├── fonts.nix                      # System fonts
 │   ├── music.nix                      # JACK, PAM realtime limits for audio production
-│   ├── gaming.nix                     # Steam, 32-bit graphics
+│   ├── gaming.nix                     # Steam, 32-bit graphics (not imported: Steam is uninstalled)
 │   ├── proton.nix                     # ProtonVPN (loose reverse path for WireGuard)
 │   ├── docker.nix                     # Docker daemon, alex in docker group
 │   ├── nix-gc.nix                     # Weekly store GC + optimise, boot entry limit
@@ -85,7 +85,7 @@ NixOS flake configuration for the ASUS Zephyrus G14 with Home Manager, Hyprland,
 - **Release channel is pinned by hand**: `nixpkgs` tracks a named release branch (`nixos-26.05`). There is no "latest stable" alias in nixpkgs, and stable branches stop receiving security patches roughly a month after the next release ships — so this ref must be bumped manually every ~6 months. A dead branch makes `nix flake update` succeed while silently changing nothing.
 - **vscode, claude-code and Hyprland come from `nixpkgs-unstable`**: A second nixpkgs input, imported once in `flake.nix` and passed to modules as `pkgs-unstable`, supplies only these. The 26.05 vscode builder deletes a bundled ripgrep at a path that moved in VS Code 1.122.0, so the stable package fails to build; unstable has the fix. `claude-code` releases far faster than the NixOS cycle (2.1.223 on stable vs 2.1.318 on unstable) and cannot self-update from a read-only store path.
 - **Firmware updates**: `services.fwupd` enabled for LVFS firmware/BIOS updates. Nothing is flashed automatically — query with `fwupdmgr get-devices` / `get-updates`. ASUS has limited LVFS coverage for this model, so it may report little.
-- **Caelestia shell**: Desktop shell with bar, drawers, sidebar, and notifications. Includes a `toggle-mode` script (`Super+Shift+D`) to switch between Rose Pine Moon (dark) and Dawn (light).
+- **Caelestia shell**: Desktop shell with bar, drawers, sidebar, and notifications. Includes a `toggle-mode` script (`Super+Shift+D`, or `toggle-mode dark|light`) that switches, in one go, the Caelestia scheme (Rose Pine Moon/Dawn), the `color-scheme` setting that libadwaita apps and Firefox follow through the portal, the GTK3 theme (Catppuccin Mocha/Latte), the icon theme and the wallpaper. Caelestia's own GTK integration is off (`cli.settings.theme.enableGtk = false`): it forces `adw-gtk3` and writes colour overrides to `gtk.css` that running apps never reload. Firefox only follows if its theme is set to *System theme — auto*.
 - **Audio production ready**: JACK enabled via PipeWire, PAM limits set for realtime scheduling (unlimited memlock, rtprio 99).
 - **HiDPI**: Xft.dpi set to 172, cursor size 16.
 - **nix-ld enabled**: For dynamically linked binaries from tools like `uv` (Python package manager).
@@ -150,6 +150,7 @@ sudo nixos-rebuild switch --flake .
 | `Super + L` | Lock session |
 | `Super + 1-0` | Switch workspace |
 | `Super + Shift + 1-0` | Move window to workspace |
+| `Fn + F2` / `Fn + F3` | Keyboard backlight down / up |
 | `Print` | Screenshot region to clipboard |
 | `Shift + Print` | Screenshot full screen to clipboard |
 
