@@ -22,7 +22,10 @@ This repository manages a single NixOS host (ASUS Zephyrus G14) with Home Manage
 │   ├── fonts.nix          # System fonts
 │   ├── music.nix          # Audio/JACK/PAM config
 │   ├── gaming.nix         # Steam, 32-bit graphics
-│   └── proton.nix         # ProtonVPN firewall
+│   ├── proton.nix         # ProtonVPN firewall
+│   ├── docker.nix         # Docker daemon
+│   ├── nix-gc.nix         # Store GC/optimise timers, boot entry limit
+│   └── zram.nix           # zram swap + VM tuning
 └── home/                  # Home Manager modules (user-level config and packages)
     ├── default.nix        # Home entry point — imports shell, programs, hyprland
     ├── shell/
@@ -39,6 +42,8 @@ This repository manages a single NixOS host (ASUS Zephyrus G14) with Home Manage
     │   ├── gaming.nix
     │   ├── proton.nix
     │   ├── ai.nix
+    │   ├── media.nix
+    │   ├── winapps.nix
     │   └── wayland.nix
     └── hyprland/
         ├── default.nix    # Hyprland Home Manager wiring (package, configType = "lua")

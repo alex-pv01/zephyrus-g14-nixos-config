@@ -48,7 +48,9 @@ NixOS flake configuration for the ASUS Zephyrus G14 with Home Manager, Hyprland,
 │   ├── music.nix                      # JACK, PAM realtime limits for audio production
 │   ├── gaming.nix                     # Steam, 32-bit graphics
 │   ├── proton.nix                     # ProtonVPN (loose reverse path for WireGuard)
-│   └── docker.nix                     # Docker daemon, alex in docker group
+│   ├── docker.nix                     # Docker daemon, alex in docker group
+│   ├── nix-gc.nix                     # Weekly store GC + optimise, boot entry limit
+│   └── zram.nix                       # Compressed swap in RAM + VM tuning
 └── home/                               # Home Manager modules
     ├── default.nix                    # Home entry point, XDG mime defaults, HiDPI (172 dpi)
     ├── shell/                         # Bash + Starship prompt
@@ -63,6 +65,7 @@ NixOS flake configuration for the ASUS Zephyrus G14 with Home Manager, Hyprland,
     │   ├── media.nix                  # Spotify
     │   ├── ai.nix                     # Claude Code
     │   ├── proton.nix                 # ProtonVPN GUI
+    │   ├── winapps.nix                # WinApps + FreeRDP (Windows apps as windows)
     │   └── wayland.nix                # Wayland utils (grim, slurp, wl-clipboard, fuzzel)
     └── hyprland/
         ├── default.nix                # Hyprland package + wiring for hyprland.lua
@@ -121,7 +124,10 @@ NixOS flake configuration for the ASUS Zephyrus G14 with Home Manager, Hyprland,
 
 ```bash
 cd ~/nixos-config
-nix flake update
+# Update inputs by name. A bare `nix flake update` also moves caelestia-shell and
+# winapps, which track their default branches and are better bumped deliberately.
+nix flake update nixpkgs home-manager nixpkgs-unstable
+nix flake check
 sudo nixos-rebuild switch --flake .
 ```
 
