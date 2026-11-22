@@ -114,7 +114,7 @@
   # Unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  environment.variables.EDITOR = "neovim";
+  environment.variables.EDITOR = "nvim";
 
   system.stateVersion = "25.11";
 }
