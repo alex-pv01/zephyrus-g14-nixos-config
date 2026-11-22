@@ -37,6 +37,9 @@
       };
     in
     {
+      # `nix fmt` formats the tree with nixfmt.
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+
       nixosConfigurations = {
         zephyrus-g14 = nixpkgs.lib.nixosSystem {
           inherit system;
