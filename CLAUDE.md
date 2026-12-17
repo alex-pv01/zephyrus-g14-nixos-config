@@ -42,6 +42,7 @@ This repository manages a single NixOS host (ASUS Zephyrus G14) with Home Manage
     │   ├── gaming.nix
     │   ├── proton.nix
     │   ├── ai.nix
+    │   ├── zephy.nix
     │   ├── media.nix
     │   ├── winapps.nix
     │   └── wayland.nix

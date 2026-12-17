@@ -12,6 +12,7 @@
     ./gaming.nix
     ./proton.nix
     ./ai.nix
+    ./zephy.nix
     ./media.nix
     ./wayland.nix
   ];

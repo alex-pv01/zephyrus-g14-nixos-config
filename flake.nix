@@ -22,6 +22,14 @@
       url = "github:winapps-org/winapps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # The desktop character (home/programs/zephy.nix). It has no remote yet, so
+    # it is taken from its local checkout: the lock file pins a commit, and
+    # `nix flake update zephy` picks up newer ones.
+    zephy = {
+      url = "git+file:///home/alex/Projectes/zephy";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

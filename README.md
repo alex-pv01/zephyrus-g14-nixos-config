@@ -64,6 +64,7 @@ NixOS flake configuration for the ASUS Zephyrus G14 with Home Manager, Hyprland,
     │   ├── gaming.nix                 # Discord, Wine, MangoHud
     │   ├── media.nix                  # Spotify
     │   ├── ai.nix                     # Claude Code
+    │   ├── zephy.nix                  # Zephy, the desktop character
     │   ├── proton.nix                 # ProtonVPN GUI
     │   ├── winapps.nix                # WinApps + FreeRDP (Windows apps as windows)
     │   └── wayland.nix                # Wayland utils (grim, slurp, wl-clipboard, fuzzel)
@@ -131,6 +132,8 @@ nix flake check
 sudo nixos-rebuild switch --flake .
 ```
 
+- **Zephy**: A desktop character (a potato) that walks along the bottom of the screen, started with the Hyprland session. Its flake has no remote yet, so the `zephy` input points at the local checkout, `git+file:///home/alex/Projectes/zephy` — the one machine-specific path in this repository. The lock file pins a commit: after committing changes to Zephy, run `nix flake update zephy` before rebuilding. It talks through the `claude` CLI from `ai.nix`; its persona and settings live in `~/.config/zephy/`, its memory in `~/.local/share/zephy/`.
+
 ## Keybindings
 
 | Key | Action |
@@ -148,6 +151,8 @@ sudo nixos-rebuild switch --flake .
 | `Super + V` | Toggle floating |
 | `Super + S` | Scratchpad |
 | `Super + L` | Lock session |
+| `Super + Z` | Talk to Zephy |
+| `Super + Shift + Z` | Hide / show Zephy |
 | `Super + 1-0` | Switch workspace |
 | `Super + Shift + 1-0` | Move window to workspace |
 | `Fn + F2` / `Fn + F3` | Keyboard backlight down / up |

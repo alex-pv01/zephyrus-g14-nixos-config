@@ -34,6 +34,7 @@ pcall(require, "monitors")
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("caelestia-shell")
+    hl.exec_cmd("zephy")
     hl.exec_cmd(terminal)
 end)
 
@@ -124,6 +125,8 @@ hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("caelestia shell notifs clear"))
 hl.bind(mod .. " + B",         hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + O",         hl.dsp.exec_cmd("obsidian"))
 hl.bind(mod .. " + L",         hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(mod .. " + Z",         hl.dsp.exec_cmd("zephy talk"))
+hl.bind(mod .. " + SHIFT + Z", hl.dsp.exec_cmd("zephy toggle"))
 hl.bind(mod .. " + F",         hl.dsp.window.fullscreen())
 -- Tell the client it is fullscreen while keeping it tiled ("fake fullscreen").
 hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen_state({ internal = 0, client = 2, action = "toggle" }))
