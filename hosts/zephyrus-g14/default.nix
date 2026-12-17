@@ -14,6 +14,7 @@
     ../../modules/docker.nix
     ../../modules/nix-gc.nix
     ../../modules/zram.nix
+    ../../modules/ollama.nix
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

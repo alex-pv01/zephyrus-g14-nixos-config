@@ -25,7 +25,8 @@ This repository manages a single NixOS host (ASUS Zephyrus G14) with Home Manage
 │   ├── proton.nix         # ProtonVPN firewall
 │   ├── docker.nix         # Docker daemon
 │   ├── nix-gc.nix         # Store GC/optimise timers, boot entry limit
-│   └── zram.nix           # zram swap + VM tuning
+│   ├── zram.nix           # zram swap + VM tuning
+│   └── ollama.nix         # Local models (CUDA) for Zephy
 └── home/                  # Home Manager modules (user-level config and packages)
     ├── default.nix        # Home entry point — imports shell, programs, hyprland
     ├── shell/

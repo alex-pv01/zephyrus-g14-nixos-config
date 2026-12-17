@@ -50,7 +50,8 @@ NixOS flake configuration for the ASUS Zephyrus G14 with Home Manager, Hyprland,
 │   ├── proton.nix                     # ProtonVPN (loose reverse path for WireGuard)
 │   ├── docker.nix                     # Docker daemon, alex in docker group
 │   ├── nix-gc.nix                     # Weekly store GC + optimise, boot entry limit
-│   └── zram.nix                       # Compressed swap in RAM + VM tuning
+│   ├── zram.nix                       # Compressed swap in RAM + VM tuning
+│   └── ollama.nix                     # Local language models (CUDA), used by Zephy
 └── home/                               # Home Manager modules
     ├── default.nix                    # Home entry point, XDG mime defaults, HiDPI (172 dpi)
     ├── shell/                         # Bash + Starship prompt
@@ -132,7 +133,7 @@ nix flake check
 sudo nixos-rebuild switch --flake .
 ```
 
-- **Zephy**: A desktop character (a potato) that walks along the bottom of the screen, started with the Hyprland session. Its flake has no remote yet, so the `zephy` input points at the local checkout, `git+file:///home/alex/Projectes/zephy` — the one machine-specific path in this repository. The lock file pins a commit: after committing changes to Zephy, run `nix flake update zephy` before rebuilding. It talks through the `claude` CLI from `ai.nix`; its persona and settings live in `~/.config/zephy/`, its memory in `~/.local/share/zephy/`.
+- **Zephy**: A desktop character (a potato) that walks along the bottom of the screen, started with the Hyprland session. Its flake has no remote yet, so the `zephy` input points at the local checkout, `git+file:///home/alex/Projectes/zephy` — the one machine-specific path in this repository. The lock file pins a commit: after committing changes to Zephy, run `nix flake update zephy` before rebuilding. It talks through the `claude` CLI from `ai.nix`; its persona and settings live in `~/.config/zephy/` (or its settings window, `Super + Alt + Z`), its memory in `~/.local/share/zephy/`. It can instead use a local model, and can glance at the screen to measure how time is spent; both need the Ollama service from `modules/ollama.nix` and a model pulled once with `ollama pull qwen3-vl:4b`.
 
 ## Keybindings
 
@@ -153,6 +154,9 @@ sudo nixos-rebuild switch --flake .
 | `Super + L` | Lock session |
 | `Super + Z` | Talk to Zephy |
 | `Super + Shift + Z` | Hide / show Zephy |
+| `Super + Alt + Z` | Zephy's settings window |
+| `Super + Ctrl + Z` | Start (or resume) a pomodoro timer |
+| `Super + Ctrl + Shift + Z` | Stop the pomodoro timer |
 | `Super + 1-0` | Switch workspace |
 | `Super + Shift + 1-0` | Move window to workspace |
 | `Fn + F2` / `Fn + F3` | Keyboard backlight down / up |
