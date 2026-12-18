@@ -68,16 +68,21 @@ NixOS flake configuration for the ASUS Zephyrus G14 with Home Manager, Hyprland,
     │   ├── zephy.nix                  # Zephy, the desktop character
     │   ├── proton.nix                 # ProtonVPN GUI
     │   ├── winapps.nix                # WinApps + FreeRDP (Windows apps as windows)
-    │   └── wayland.nix                # Wayland utils (grim, slurp, wl-clipboard, fuzzel)
+    │   ├── wayland.nix                # Wayland utils (grim, slurp, wl-clipboard, fuzzel)
+    │   └── update-system.nix          # update-system command + weekly build-only timer
     └── hyprland/
         ├── default.nix                # Hyprland package + wiring for hyprland.lua
         ├── hyprland.lua               # Keybinds, appearance, animations, dwindle layout
-        └── caelestia.nix              # Caelestia shell + Catppuccin dark/light toggle
+        ├── caelestia.nix              # Caelestia shell + Catppuccin dark/light toggle
+        └── caelestia-low-battery-border.patch  # Red frame outline at ≤10% battery
 
 ```
 
 ## Notable Details
 
+- **Low-battery frame warning**: `home/hyprland/caelestia-low-battery-border.patch` adds a red outline to Caelestia's screen frame at or below 10% battery: pulsing while discharging, dim and steady while charging. It adds one QML component (`modules/drawers/BatteryBorderWarning.qml`) and a few lines in `ContentWindow.qml`, so it may need rebasing when `caelestia-shell` is updated; a configurable version is being proposed upstream. Restart the shell with `restart-caelestia`, which stops every running instance first (a leftover instance reserves its own frame and shifts windows inward).
+- **Writable Caelestia settings**: `~/.config/caelestia/shell.json` is a real file rather than a store symlink, so Caelestia's settings page can save. On each activation the settings declared in `home/hyprland/caelestia.nix` are merged over it: declared keys win, anything changed in the settings page is kept.
+- **Updates without surprises**: `update-system` (also run weekly by a user timer, on mains power only) updates `nixpkgs`, `home-manager` and `caelestia-shell` in `flake.lock` and builds the result without activating it. A notification says whether the update is ready to apply with `nixos-rebuild switch`; if the build fails, the previous `flake.lock` is restored. Pass input names to update others, e.g. `update-system nixpkgs-unstable`.
 - **NVIDIA hybrid offload**: AMD iGPU drives the display, NVIDIA RTX 3050 available on demand via `nvidia-offload`. Fine-grained power management keeps the dGPU off when idle.
 - **asusctl + supergfxctl**: Fan profiles and GPU mode switching for the Zephyrus G14.
 - **btop with CUDA**: Built with `cudaSupport = true` to monitor RTX 3050 usage. Uses Caelestia color theme and shows GPU box by default.

@@ -15,5 +15,6 @@
     ./zephy.nix
     ./media.nix
     ./wayland.nix
+    ./update-system.nix
   ];
 }
