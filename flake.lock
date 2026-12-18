@@ -245,11 +245,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797505881,
-        "narHash": "sha256-jwmmdLtunauCxrJysiQE45PIEUPeGthLizzS5uzoZbE=",
-        "ref": "refs/heads/v2-settings-and-watching",
-        "rev": "1dca064790b402dfc533776b568b5100a23a2e00",
-        "revCount": 25,
+        "lastModified": 1797537266,
+        "narHash": "sha256-BDBIVxOqDNETUJaYBw8YwD8QaFttOEMmcDvE3yFDYPM=",
+        "ref": "refs/heads/v3-shared-zephy",
+        "rev": "b3a8dcd52d12784ad6eaa40ac6573363bb7ff4e9",
+        "revCount": 41,
         "type": "git",
         "url": "file:///home/alex/Projectes/zephy"
       },
