@@ -1,0 +1,77 @@
+diff -uN -r a/modules/drawers/BatteryBorderWarning.qml b/modules/drawers/BatteryBorderWarning.qml
+--- a/modules/drawers/BatteryBorderWarning.qml
++++ b/modules/drawers/BatteryBorderWarning.qml
+@@ -0,0 +1,53 @@
++import QtQuick
++import Quickshell.Services.UPower
++import qs.components
++import qs.services
++
++// Outlines the inner edge of the border when the battery is low. Pulses while
++// discharging; stays dim and steady while charging (if enabled).
++StyledRect {
++    id: root
++
++    required property bool fullscreen
++
++    // Local build: fixed settings. The upstream proposal reads these from
++    // general.battery.borderWarning instead.
++    readonly property QtObject conf: QtObject {
++        readonly property bool enabled: true
++        readonly property int level: 10
++        readonly property bool showWhileCharging: true
++        readonly property real chargingOpacity: 0.35
++    }
++    readonly property bool low: conf.enabled && UPower.displayDevice.isLaptopBattery && UPower.displayDevice.ready && UPower.displayDevice.percentage * 100 <= conf.level && !fullscreen
++    readonly property bool urgent: low && UPower.onBattery
++    readonly property bool shown: urgent || (low && conf.showWhileCharging)
++
++    color: "transparent"
++    border.width: 4
++    border.color: Colours.palette.m3error
++    visible: opacity > 0
++    opacity: urgent ? 1 : shown ? conf.chargingOpacity : 0
++
++    onUrgentChanged: if (!urgent)
++        border.width = 4
++
++    Behavior on opacity {
++        Anim {}
++    }
++
++    SequentialAnimation on border.width {
++        running: root.urgent
++        loops: Animation.Infinite
++
++        NumberAnimation {
++            to: 8
++            duration: 900
++            easing.type: Easing.InOutSine
++        }
++        NumberAnimation {
++            to: 4
++            duration: 900
++            easing.type: Easing.InOutSine
++        }
++    }
++}
+diff -uN -r a/modules/drawers/ContentWindow.qml b/modules/drawers/ContentWindow.qml
+--- a/modules/drawers/ContentWindow.qml
++++ b/modules/drawers/ContentWindow.qml
+@@ -302,6 +302,16 @@
+         }
+     }
+ 
++    BatteryBorderWarning {
++        anchors.fill: parent
++        anchors.leftMargin: bar.implicitWidth
++        anchors.rightMargin: root.borderThickness
++        anchors.topMargin: root.borderThickness
++        anchors.bottomMargin: root.borderThickness
++        radius: Config.border.rounding * root.roundingScale
++        fullscreen: root.hasFullscreen
++    }
++
+     Loader {
+         anchors.fill: parent
+         asynchronous: true

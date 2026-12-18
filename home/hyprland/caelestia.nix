@@ -1,4 +1,10 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   wallpapers = pkgs.nixos-artwork.wallpapers;
@@ -35,10 +41,43 @@ let
     ${dconf} write /org/gnome/desktop/interface/gtk-theme "'$gtk_theme'"
     ${dconf} write /org/gnome/desktop/interface/icon-theme "'$icon_theme'"
   '';
+
+  # Restarts the shell without leaving the old instance behind. Each running
+  # instance reserves its own frame, so a stale one shifts windows inward.
+  restart-caelestia = pkgs.writeShellScriptBin "restart-caelestia" ''
+    pattern='quickshell -p .*caelestia-shell'
+    ${pkgs.procps}/bin/pkill -f "$pattern"
+    for _ in $(seq 25); do
+      ${pkgs.procps}/bin/pgrep -f "$pattern" >/dev/null || break
+      sleep 0.2
+    done
+    ${pkgs.procps}/bin/pkill -KILL -f "$pattern" || true
+    ${pkgs.util-linux}/bin/setsid caelestia-shell >/dev/null 2>&1 &
+  '';
 in
 {
-  home.packages = [ toggle-mode ];
-  xdg.configFile."caelestia/shell.json".force = true;
+  home.packages = [
+    toggle-mode
+    restart-caelestia
+  ];
+  # shell.json is a real file, not a store symlink, so Caelestia's settings
+  # page can save to it. Each activation merges the settings declared below
+  # over what is there: keys set in this file win, everything else is kept.
+  xdg.configFile."caelestia/shell.json".enable = false;
+  home.activation.caelestiaShellConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    target="${config.xdg.configHome}/caelestia/shell.json"
+    declared=${pkgs.writeText "caelestia-shell-settings.json" (builtins.toJSON config.programs.caelestia.settings)}
+    run mkdir -p "$(dirname "$target")"
+    if [ -L "$target" ]; then
+      run rm "$target"
+    fi
+    if [ -f "$target" ] && ${pkgs.jq}/bin/jq -e . "$target" >/dev/null 2>&1; then
+      merged="$(${pkgs.jq}/bin/jq -s '.[0] * .[1]' "$target" "$declared")"
+      run sh -c 'printf "%s\n" "$1" > "$2"' _ "$merged" "$target"
+    else
+      run install -m 644 "$declared" "$target"
+    fi
+  '';
 
   # Replace the gtk.css files caelestia generated before enableGtk was turned
   # off (Home Manager keeps the old ones as gtk.css.bak). Deliberately empty:
@@ -48,6 +87,12 @@ in
 
   programs.caelestia = {
     enable = true;
+    # Red outline on the screen frame at or below 10%: pulsing on battery, dim while charging.
+    package =
+      inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.with-cli.overrideAttrs
+        (old: {
+          patches = (old.patches or [ ]) ++ [ ./caelestia-low-battery-border.patch ];
+        });
     systemd = {
       enable = false; # start from Hyprland exec-once instead
     };
@@ -56,9 +101,6 @@ in
         terminal = [ "alacritty" ];
         audio = [ "pavucontrol" ];
         explorer = [ "yazi" ];
-      };
-      bar.status = {
-        showBattery = true;
       };
       paths = {
         mediaGif = "~/Pictures/media.gif";
